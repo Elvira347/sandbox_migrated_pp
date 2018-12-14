@@ -1,0 +1,18 @@
+# Intellij
+out/
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Maven
+log/
+target/
+
+# macOS
+.DS_Store
