@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 http://maven.apache.org/xsd/settings-1.0.0.xsd">
+
+    <!-- Info on Nets Nexus setup: https://confluence.bbsas.no/display/DEVOPSTOOLS/Using+Nexus+3 -->
+
+    <servers>
+        <server>
+            <id>o3p_releases</id>
+            <username>${env.NEXUS_USER}</username>
+            <password>${env.NEXUS_PASS}</password>
+        </server>
+        <server>
+            <id>o3p_snapshots</id>
+            <username>${env.NEXUS_USER}</username>
+            <password>${env.NEXUS_PASS}</password>
+        </server>
+    </servers>
+
+    <mirrors>
+        <mirror>
+            <id>maven-central</id>
+            <mirrorOf>*,!thirdparty,!o3p_snapshots,!o3p_releases</mirrorOf>
+            <name>maven-central</name>
+            <url>https://nexus.bbsas.no:9006/repository/maven-public/</url>
+        </mirror>
+    </mirrors>
+
+    <profiles>
+        <profile>
+            <id>o3p-repository</id>
+            <repositories>
+
+                <repository>
+                    <id>o3p_snapshots</id>
+                    <name>Repository for snapshot versions of jars</name>
+                    <url>https://nexus.bbsas.no:9006/repository/o3p_snapshots/</url>
+                    <releases>
+                        <enabled>false</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>true</enabled>
+                        <updatePolicy>interval:1</updatePolicy>
+                        <checksumPolicy>warn</checksumPolicy>
+                    </snapshots>
+                </repository>
+
+                <repository>
+                    <id>o3p_releases</id>
+                    <name>Repository for release versions of jars</name>
+                    <url>https://nexus.bbsas.no:9006/repository/o3p_releases/</url>
+                    <releases>
+                        <enabled>true</enabled>
+                    </releases>
+                    <snapshots>
+                        <enabled>false</enabled>
+                    </snapshots>
+                </repository>
+
+                <repository>
+                    <id>thirdparty</id>
+                    <name>nets thirdparty</name>
+                    <url>https://nexus.bbsas.no:9006/repository/nets_thirdparty/</url>
+                    <layout>default</layout>
+                </repository>
+
+            </repositories>
+
+            <pluginRepositories>
+
+                <pluginRepository>
+                    <id>maven-public</id>
+                    <name>maven-public</name>
+                    <url>https://nexus.bbsas.no:9006/repository/maven-public/</url>
+                </pluginRepository>
+
+                <pluginRepository>
+                    <id>thirdparty</id>
+                    <name>nets thirdparty</name>
+                    <url>https://nexus.bbsas.no:9006/repository/thirdparty/</url>
+                    <layout>default</layout>
+                </pluginRepository>
+
+            </pluginRepositories>
+        </profile>
+    </profiles>
+
+    <activeProfiles>
+        <activeProfile>o3p-repository</activeProfile>
+    </activeProfiles>
+
+</settings>

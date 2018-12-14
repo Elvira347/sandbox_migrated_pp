@@ -1,0 +1,23 @@
+spec:
+  template:
+    spec:
+      containers:
+      - name: nds-subscription
+        ports:
+        - containerPort: 5701
+        env:
+        - name: KUBERNETES_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: KUBERNETES_LABELS
+          value: cluster=uni-cluster
+        - name: JAVA_ARGS
+          value: '-Dvertx.cacheDirBase=/tmp -Dvertx.jgroups.config=default-configs/default-jgroups-kubernetes.xml -Djava.net.preferIPv4Stack=true'
+        - name: MY_POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        - name: SPRING_PROFILES_ACTIVE
+          value: 'cloud,sandbox'
