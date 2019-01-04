@@ -22,20 +22,20 @@
         <vertx.version>3.5.3</vertx.version>
         <fabric8-maven-plugin.version>3.5.41</fabric8-maven-plugin.version>
 
-        <uni-components.version>1.0.16</uni-components.version>
+        <uni-components.version>1.0.24</uni-components.version>
 
     </properties>
 
     <distributionManagement>
         <repository>
-            <id>o3p_releases</id>
-            <name>O3P Releases</name>
-            <url>https://nexus.bbsas.no:9006/repository/o3p_releases</url>
+            <id>uni_releases</id>
+            <name>UNI Releases</name>
+            <url>https://nexus.bbsas.no:9006/repository/uni_releases</url>
         </repository>
         <snapshotRepository>
-            <id>o3p_snapshots</id>
-            <name>O3P Snapshots</name>
-            <url>https://nexus.bbsas.no:9006/repository/o3p_snapshots</url>
+            <id>uni_snapshots</id>
+            <name>UNI Snapshots</name>
+            <url>https://nexus.bbsas.no:9006/repository/uni_snapshots</url>
         </snapshotRepository>
     </distributionManagement>
 
