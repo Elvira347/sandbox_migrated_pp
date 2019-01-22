@@ -6,7 +6,7 @@ The subscription-sandbox microservice:
 
 #### Running locally
 
-Run with -Dspring.profiles.active=sandbox
+Will be listening on port 8085.
 
 #### Release
 
