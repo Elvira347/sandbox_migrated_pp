@@ -1,23 +1,68 @@
+metadata:
+  labels:
+    app: ${project.artifactId}
+    group: ${project.groupId}
+    version: ${project.version}
 spec:
+  selector:
+    app: ${project.artifactId}
+    group: ${project.groupId}
+    version: ${project.version}
   template:
+    metadata:
+      labels:
+        app: ${project.artifactId}
+        group: ${project.groupId}
+        version: ${project.version}
+        cluster: uni-cluster
     spec:
       containers:
-      - name: nds-subscription
-        ports:
-        - containerPort: 5701
-        env:
-        - name: KUBERNETES_NAMESPACE
-          valueFrom:
-            fieldRef:
-              apiVersion: v1
-              fieldPath: metadata.namespace
-        - name: KUBERNETES_LABELS
-          value: cluster=uni-cluster
-        - name: JAVA_ARGS
-          value: '-Dvertx.cacheDirBase=/tmp -Dvertx.jgroups.config=default-configs/default-jgroups-kubernetes.xml -Djava.net.preferIPv4Stack=true'
-        - name: MY_POD_IP
-          valueFrom:
-            fieldRef:
-              fieldPath: status.podIP
-        - name: SPRING_PROFILES_ACTIVE
-          value: 'cloud,sandbox'
+        - name: ${project.artifactId}
+          ports:
+            # Hazelcast port from containers
+            - name: hazelcast
+              containerPort: 5701
+            # Vertx port
+            - name: vertx
+              containerPort: 8081
+            # Health port from containers
+            - name: health
+              containerPort: 8086
+          env:
+            - name: KUBERNETES_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.namespace
+            # Container IP
+            - name: MY_POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            # Vertx
+            - name: KUBERNETES_LABELS
+              value: ${ispn.cluster.labels}
+            # Java virtual machine command line arguments
+            - name: JAVA_OPTIONS
+              value: '-Dvertx.cacheDirBase=/tmp -Dvertx.jgroups.config=default-configs/default-jgroups-kubernetes.xml -Djava.net.preferIPv4Stack=true'
+            # Java application command line arguments
+            - name: JAVA_ARGS
+              value: '-cluster'
+            # Spring profile
+            - name: SPRING_PROFILES_ACTIVE
+              value: 'cloud'
+          # Passwords to keystore for eu.nets.uni.components.core.services.encryption.config.InternalKeystoreConfigurationService
+          envFrom:
+            - secretRef:
+                name: uni-notification-internal-keystore-2018.properties
+          # Mount points to keystore for eu.nets.uni.components.core.services.encryption.config.InternalKeystoreConfigurationService
+          volumeMounts:
+            - mountPath: /etc/uni-notification-secrets/internal-keystore/2018
+              name: uni-notification-internal-keystore-2018-p12
+              readOnly: true
+      volumes:
+        # Volume to keystore for eu.nets.uni.components.core.services.encryption.config.InternalKeystoreConfigurationService
+        - name: uni-notification-internal-keystore-2018-p12
+          secret:
+            defaultMode: 420
+            secretName: uni-notification-internal-keystore-2018-p12
