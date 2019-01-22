@@ -3,12 +3,16 @@ kind: Service
 metadata:
   name: ${project.artifactId}
   labels:
-    uni-cluster: true
+    app:  ${project.artifactId}
+    group:  ${project.groupId}
+    version: ${project.version}
     nets.eu/forceIdle: false
 spec:
   selector:
-    cluster: uni-cluster
+    app:  ${project.artifactId}
+    group:  ${project.groupId}
   ports:
-    - protocol: TCP
+    - name: http
+      protocol: TCP
       port: 80
       targetPort: 8080
