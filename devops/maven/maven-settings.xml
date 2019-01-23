@@ -7,12 +7,12 @@
 
     <servers>
         <server>
-            <id>o3p_releases</id>
+            <id>uni_releases</id>
             <username>${env.NEXUS_USER}</username>
             <password>${env.NEXUS_PASS}</password>
         </server>
         <server>
-            <id>o3p_snapshots</id>
+            <id>uni_snapshots</id>
             <username>${env.NEXUS_USER}</username>
             <password>${env.NEXUS_PASS}</password>
         </server>
@@ -21,7 +21,7 @@
     <mirrors>
         <mirror>
             <id>maven-central</id>
-            <mirrorOf>*,!thirdparty,!o3p_snapshots,!o3p_releases</mirrorOf>
+            <mirrorOf>*,!thirdparty,!uni_snapshots,!uni_releases,!nets_thirdparty</mirrorOf>
             <name>maven-central</name>
             <url>https://nexus.bbsas.no:9006/repository/maven-public/</url>
         </mirror>
@@ -29,13 +29,13 @@
 
     <profiles>
         <profile>
-            <id>o3p-repository</id>
+            <id>uni-repository</id>
             <repositories>
 
                 <repository>
-                    <id>o3p_snapshots</id>
+                    <id>uni_snapshots</id>
                     <name>Repository for snapshot versions of jars</name>
-                    <url>https://nexus.bbsas.no:9006/repository/o3p_snapshots/</url>
+                    <url>https://nexus.bbsas.no:9006/repository/uni_snapshots/</url>
                     <releases>
                         <enabled>false</enabled>
                     </releases>
@@ -47,9 +47,9 @@
                 </repository>
 
                 <repository>
-                    <id>o3p_releases</id>
+                    <id>uni_releases</id>
                     <name>Repository for release versions of jars</name>
-                    <url>https://nexus.bbsas.no:9006/repository/o3p_releases/</url>
+                    <url>https://nexus.bbsas.no:9006/repository/uni_releases/</url>
                     <releases>
                         <enabled>true</enabled>
                     </releases>
@@ -59,9 +59,16 @@
                 </repository>
 
                 <repository>
-                    <id>thirdparty</id>
+                    <id>nets_thirdparty</id>
                     <name>nets thirdparty</name>
                     <url>https://nexus.bbsas.no:9006/repository/nets_thirdparty/</url>
+                    <layout>default</layout>
+                </repository>
+
+                <repository>
+                    <id>thirdparty</id>
+                    <name>thirdparty</name>
+                    <url>https://nexus.bbsas.no:9006/repository/thirdparty/</url>
                     <layout>default</layout>
                 </repository>
 
@@ -84,10 +91,21 @@
 
             </pluginRepositories>
         </profile>
+
+        <profile>
+            <id>sonar</id>
+            <properties>
+                <sonar.jdbc.url>${env.SONAR_JDBC_URL}</sonar.jdbc.url>
+                <sonar.jdbc.username>${env.SONAR_JDBC_USER}</sonar.jdbc.username>
+                <sonar.jdbc.password>${env.SONAR_JDBC_PASS}</sonar.jdbc.password>
+                <sonar.host.url>${env.SONAR_HOST_URL}</sonar.host.url>
+            </properties>
+        </profile>
+
     </profiles>
 
     <activeProfiles>
-        <activeProfile>o3p-repository</activeProfile>
+        <activeProfile>uni-repository</activeProfile>
     </activeProfiles>
 
 </settings>
