@@ -250,6 +250,7 @@
                                 </includes>
                                 <excludes>
                                     <exclude>fmp-project</exclude>
+                                    <exclude>f8-expose</exclude>
                                 </excludes>
                                 <config>
                                     <f8-prometheus>
