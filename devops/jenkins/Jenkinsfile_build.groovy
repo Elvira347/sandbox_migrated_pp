@@ -20,9 +20,8 @@ uni.mavenBuild {
 
                 uni.branch("master") {
                         stage("Build on Openshift") {
-                                uniOc.login 'TEST'
-
-                                error "We are not there yet, please wait"
+                            uniOc.login 'TEST'
+                            uni.mvn "-Popenshift,uni-stage,uni-repository"
                         }
                 }
 
