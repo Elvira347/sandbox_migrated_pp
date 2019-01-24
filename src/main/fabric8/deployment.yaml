@@ -14,7 +14,7 @@ spec:
         app: ${project.artifactId}
         group: ${project.groupId}
         version: ${project.version}
-        cluster: uni-cluster
+        hazelcast-cluster: uni-cluster
     spec:
       containers:
         - name: ${project.artifactId}
