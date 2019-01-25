@@ -268,7 +268,7 @@
                             </enricher>
                             <images>
                                 <image>
-                                    <name>${project.name}:%l</name>
+                                    <name>%a:%l</name>
                                     <build>
                                         <fromExt>
                                             <name>openjdk18-openshift:1.5-14.1539812388</name>
