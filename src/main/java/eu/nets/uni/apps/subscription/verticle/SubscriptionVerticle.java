@@ -1,14 +1,12 @@
 package eu.nets.uni.apps.subscription.verticle;
 
-import eu.nets.uni.components.core.services.model.BinRange;
-import eu.nets.uni.components.core.services.model.DeliveryChannel;
-import eu.nets.uni.components.core.services.model.Subscription;
+import com.google.common.collect.Sets;
 import eu.nets.uni.components.core.services.util.GenericJsonHelper;
+import eu.nets.uni.components.subscription.model.*;
 import io.vertx.rxjava.core.AbstractVerticle;
 import lombok.extern.log4j.Log4j2;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
@@ -27,27 +25,41 @@ public class SubscriptionVerticle extends AbstractVerticle {
     }
 
     public void publishSubscribers() {
-        List<Subscription> subscriptions = new ArrayList<>();
+        List<Subscriber> subscribers = new ArrayList<>();
 
-        Subscription subscription = new Subscription();
-        BinRange binRange = new BinRange();
-        subscription.setBinRanges(Arrays.asList(binRange));
-        binRange.setStartNumber("100000");
-        binRange.setEndNumber("999999");
-        subscription.setSubscriptionLabelName("Sandbox");
-        subscription.setDeliveryChannel(new DeliveryChannel());
-        subscription.getDeliveryChannel().setInternalOutputQueueName("sandbox");
-        subscription.setUniCriteria(Collections.emptySet());
-        subscriptions.add(subscription);
-        subscription.setAgreementId(UUID.randomUUID().toString());
-        subscription.setCertificates(Collections.EMPTY_SET);
+        Subscriber subscriber = new Subscriber();
+        subscriber.setSapCustomerId("123456");
+        Agreement agreement = new Agreement();
+        agreement.setId(UUID.randomUUID().toString());
+        agreement.setSubscriptions(createSubscriptions());
+        agreement.setDeliveryChannel(new DeliveryChannel());
+        agreement.getDeliveryChannel().setInternalOutputQueueName("sandbox");
+        subscriber.setAgreement(agreement);
 
-        log.info("Publishing subscriber list with size: {}", subscriptions.size());
+        subscribers.add(subscriber);
+
+        log.info("Publishing subscriber list with size: {}", subscribers.size());
 
         vertx.eventBus()
                 .publish(
                         "all-subscribers",
-                        genericJsonHelper.toJson("Subscription", subscriptions));
+                        genericJsonHelper.toJson("Subscriber", subscribers));
+    }
+
+    private Set<Subscription> createSubscriptions() {
+        Subscription subscription = new Subscription();
+        subscription.setActive(true);
+
+        BinRange binRange = new BinRange();
+        binRange.setActive(true);
+        binRange.setStartNumber("100000");
+        binRange.setEndNumber("999999");
+
+        subscription.setSubscriptionLabelName("Sandbox");
+        subscription.setUniCriteria(Collections.emptySet());
+        subscription.setBinRanges(Collections.singletonList(binRange));
+
+        return Sets.newHashSet(subscription);
     }
 
 }
