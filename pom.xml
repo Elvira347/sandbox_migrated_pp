@@ -3,7 +3,7 @@
 
     <groupId>eu.nets.uni.apps</groupId>
     <artifactId>uni-apps-subscription-sandbox-service</artifactId>
-    <version>1.0.10</version>
+    <version>1.0.11</version>
     <packaging>jar</packaging>
 
     <name>uni-apps-subscription-sandbox-service</name>
@@ -191,24 +191,22 @@
     <profiles>
         <!-- enable this profile together with the openshift profile to build on uni-t -->
         <profile>
-            <id>uni-t</id>
+            <id>image</id>
             <properties>
-                <fabric8.namespace>uni-t</fabric8.namespace>
                 <skipTests>true</skipTests>
             </properties>
             <build>
-                <defaultGoal>clean package fabric8:resource fabric8:apply fabric8:build</defaultGoal>
+                <defaultGoal>clean package fabric8:build</defaultGoal>
             </build>
         </profile>
-        <!-- This is the staging profile used in the staging pipeline -->
         <profile>
-            <id>uni-stage</id>
+            <id>config</id>
             <properties>
-                <fabric8.namespace>uni-stage</fabric8.namespace>
+                <spring.profiles.active>cloud</spring.profiles.active>
                 <skipTests>true</skipTests>
             </properties>
             <build>
-                <defaultGoal>clean package fabric8:resource fabric8:apply fabric8:build</defaultGoal>
+                <defaultGoal>clean package fabric8:resource fabric8:apply</defaultGoal>
             </build>
         </profile>
         <profile>

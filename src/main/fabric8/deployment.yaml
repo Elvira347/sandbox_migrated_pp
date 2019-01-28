@@ -50,7 +50,7 @@ spec:
               value: '-cluster'
             # Spring profile
             - name: SPRING_PROFILES_ACTIVE
-              value: 'cloud'
+              value: '${spring.profiles.active}'
           # Passwords to keystore for eu.nets.uni.components.core.services.encryption.config.InternalKeystoreConfigurationService
           envFrom:
             - secretRef:
