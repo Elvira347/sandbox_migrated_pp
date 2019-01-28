@@ -54,15 +54,15 @@ spec:
           # Passwords to keystore for eu.nets.uni.components.core.services.encryption.config.InternalKeystoreConfigurationService
           envFrom:
             - secretRef:
-                name: uni-notification-internal-keystore-2018.properties
+                name: uni-notification-internal-keystore-2019.properties
           # Mount points to keystore for eu.nets.uni.components.core.services.encryption.config.InternalKeystoreConfigurationService
           volumeMounts:
-            - mountPath: /etc/uni-notification-secrets/internal-keystore/2018
-              name: uni-notification-internal-keystore-2018-p12
+            - mountPath: /etc/uni-notification-secrets/internal-keystore/2019
+              name: uni-notification-internal-keystore-2019-p12
               readOnly: true
       volumes:
         # Volume to keystore for eu.nets.uni.components.core.services.encryption.config.InternalKeystoreConfigurationService
-        - name: uni-notification-internal-keystore-2018-p12
+        - name: uni-notification-internal-keystore-2019-p12
           secret:
             defaultMode: 420
-            secretName: uni-notification-internal-keystore-2018-p12
+            secretName: uni-notification-internal-keystore-2019-p12
