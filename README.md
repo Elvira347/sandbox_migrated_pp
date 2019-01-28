@@ -24,3 +24,15 @@ Verify and enter the version number.
 ````
 
 This will push 3 commits if everything is as it should be. 
+
+#### Deploy to openshift
+
+
+Deploy the image and the openshift configuration separately:
+
+```bash
+mvn -Popenshift,image -Dfabric8.namespace=<namespace>
+mvn -Popenshift,config [-Dspring.profiles.active=cloud,sandbox} -Dfabric8.namespace=<namespace>
+```
+
+NOTE, that the spring profiles are optional, default value is cloud.
