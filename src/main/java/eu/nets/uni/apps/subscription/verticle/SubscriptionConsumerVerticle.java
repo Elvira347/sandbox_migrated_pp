@@ -19,7 +19,6 @@ public class SubscriptionConsumerVerticle extends AbstractVerticle {
         vertx.eventBus().<String>consumer("refresh-subscribers", message -> {
             JsonObject json = new JsonObject();
             log.info("Received request for refreshing all subscribers");
-            log.info("Test");
             subscriptionVerticle.publishSubscribers();
             message.reply(json.put("message", "Accepted"));
         }).completionHandler(startFuture.completer());
