@@ -5,6 +5,7 @@ uni.mavenBuild {
 
     stage("Preparing release"){
         def project = uni.checkout()
+        echo "Releasing from project version ${project.version}"
         def candidateVersion = "${project.version}" - '-SNAPSHOT'
         uni.addLabel "REL-${candidateVersion}"
 
