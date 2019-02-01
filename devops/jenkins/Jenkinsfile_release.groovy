@@ -5,7 +5,8 @@ uni.mavenBuild {
 
     stage("Preparing release"){
         def project = uni.checkout()
-        uni.addLabel "REL-${project.version - '-SNAPSHOT'}"
+        def candidateVersion = "${project.version}" - '-SNAPSHOT'
+        uni.addLabel "REL-${candidateVersion}"
 
         uni.validateBranchBuild(project.version)
     }
