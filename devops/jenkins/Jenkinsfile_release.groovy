@@ -17,7 +17,7 @@ uni.mavenBuild {
     }
 
     stage("Release") {
-        uni.mvn "gitflow:release"
+        uni.mvn "-X gitflow:release"
         // NotifyTeams...
     }
 
