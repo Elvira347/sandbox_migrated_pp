@@ -4,12 +4,12 @@ uni.mavenBuild {
 
 
     stage("Checkout") {
-        bitbucket.checkout("uni-apps-subscription-sandbox", "*/develop")
-        def project = readMavenPom file: 'pom.xml'
+        def project = uni.checkout()
         def candidateVersion = "${project.version}".replace("-SNAPSHOT", "")
         uni.addLabel "Release-${candidateVersion}"
 
         uni.validateBranchBuild(project.version)
+        sh "git checkout develop"
     }
 
     stage("Maven verify") {
@@ -17,7 +17,7 @@ uni.mavenBuild {
     }
 
     stage("Release") {
-        uni.mvn "-X gitflow:release"
+        uni.mvn "-X gitflow:release -DargLine=\"-s devops/maven/maven-settings.xml\""
         // NotifyTeams...
     }
 
