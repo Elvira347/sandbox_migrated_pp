@@ -3,11 +3,11 @@
 uni.mavenBuild {
 
 
-    stage("Preparing release") {
-        def project = uni.checkout()
-        echo "Releasing from project version ${project.version}"
+    stage("Checkout") {
+        bitbucket.checkout("uni-apps-subscription-sandbox", "*/develop")
+        def project = readMavenPom file: 'pom.xml'
         def candidateVersion = "${project.version}".replace("-SNAPSHOT", "")
-        uni.addLabel "REL-${candidateVersion}"
+        uni.addLabel "Release-${candidateVersion}"
 
         uni.validateBranchBuild(project.version)
     }
