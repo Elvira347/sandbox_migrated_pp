@@ -22,7 +22,6 @@ uni.mavenBuild {
                         stage("Build on Openshift") {
                             platform.login 'TEST'
                                 uni.mvn "-Popenshift,image -Dfabric8.namespace=uni-stage"
-                                uni.mvn "-Popenshift,config -Dfabric8.namespace=uni-stage"
                         }
                 }
 
