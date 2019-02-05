@@ -200,16 +200,6 @@
             </build>
         </profile>
         <profile>
-            <id>config</id>
-            <properties>
-                <spring.profiles.active>cloud</spring.profiles.active>
-                <skipTests>true</skipTests>
-            </properties>
-            <build>
-                <defaultGoal>clean package fabric8:resource fabric8:apply</defaultGoal>
-            </build>
-        </profile>
-        <profile>
             <id>openshift</id>
             <properties>
                 <fabric8.mode>openshift</fabric8.mode>
