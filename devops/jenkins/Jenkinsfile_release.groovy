@@ -17,7 +17,7 @@ uni.mavenBuild {
     }
 
     stage("Release") {
-        uni.mvn "-X gitflow:release -DargLine=\"-s devops/maven/maven-settings.xml\""
+        uni.mvn "gitflow:release -DargLine=\"-s devops/maven/maven-settings.xml\""
         // NotifyTeams...
     }
 
