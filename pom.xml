@@ -3,7 +3,7 @@
 
     <groupId>eu.nets.uni.apps</groupId>
     <artifactId>uni-apps-subscription-sandbox-service</artifactId>
-    <version>1.0.14</version>
+    <version>1.0.15</version>
     <packaging>jar</packaging>
 
     <name>uni-apps-subscription-sandbox-service</name>
@@ -32,7 +32,7 @@
         <java.version>1.8</java.version>
         <vertx.version>3.5.3</vertx.version>
         <fabric8-maven-plugin.version>3.5.41</fabric8-maven-plugin.version>
-        <uni-components.version>1.0.50</uni-components.version>
+        <uni-components.version>1.0.57</uni-components.version>
         <spring-test.version>5.1.0.RELEASE</spring-test.version>
         <spring-security-test.version>5.1.1.RELEASE</spring-security-test.version>
         <assertj-core.version>3.11.1</assertj-core.version>
