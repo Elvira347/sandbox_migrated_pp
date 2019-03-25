@@ -95,9 +95,8 @@
         <profile>
             <id>sonar</id>
             <properties>
-                <sonar.jdbc.url>${env.SONAR_JDBC_URL}</sonar.jdbc.url>
-                <sonar.jdbc.username>${env.SONAR_JDBC_USER}</sonar.jdbc.username>
-                <sonar.jdbc.password>${env.SONAR_JDBC_PASS}</sonar.jdbc.password>
+                <sonar.login>${env.SONAR_USER}</sonar.login>
+                <sonar.password>${env.SONAR_PASS}</sonar.password>
                 <sonar.host.url>${env.SONAR_HOST_URL}</sonar.host.url>
             </properties>
         </profile>
