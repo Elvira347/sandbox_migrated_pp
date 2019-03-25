@@ -15,7 +15,6 @@ uni.mavenBuild {
     office.notifyTeamsOnFailure {
 
         def project = uni.checkout()
-        uni.addLabel "${project.version}"
 
         uni.validateBranchBuild(project.version)
 
@@ -38,6 +37,7 @@ uni.mavenBuild {
             sh "git merge develop --no-ff"
 
             def pom = uni.semanticVersion "${params.REL_TYPE}"
+            uni.addLabel "${pom.version}"
 
 
             // Commit and tag after verify
