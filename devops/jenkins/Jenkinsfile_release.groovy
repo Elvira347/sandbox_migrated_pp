@@ -1,12 +1,12 @@
 @Library('uni-pipeline-libs') _
 properties([
         parameters([
-                choice(name: 'REL_TYPE', choices: 'patch\nminor\nmajor'),
+                string(name: 'REL_VER', defaultValue: 'next', description: 'Choose the next release version or next for auto-increment'),
         ])
 ])
 
 // First time guard
-if (!params.containsKey('REL_TYPE')) {
+if (!params.containsKey('REL_VER')) {
     error "Mis-aligned set of parameters. Please try to run the job again"
 }
 
@@ -33,39 +33,23 @@ uni.mavenBuild {
         }
 
         stage("Create release") {
-            sh "git checkout master"
-            sh "git merge develop --no-ff"
-
-            def pom = uni.semanticVersion "${params.REL_TYPE}"
-            uni.addLabel "${pom.version}"
-
-
-            // Commit and tag after verify
-            sh "git add ."
-            uni.mvn "clean verify"
-            sh "git commit -m '[release] Release version $pom.version'"
-            sh "git tag '$pom.version'"
-
-            // Back to develop
-            sh "git checkout develop"
-            sh "git merge master --no-ff"
-
-            pom = uni.semanticVersion 'snapshot'
-
-            // commit after verify
-            sh "git add ."
-            uni.mvn "clean verify"
-            sh "git commit -m '[release] Next version $pom.version'"
-
-        }
-
-        stage("Commit release") {
             def credentials = uniEnvironment.getCurrent().jenkinsSSH
+            def relVer = params.REL_VER == 'next' ? '' : "-DreleaseVersion=${params.REL_VER}"
+
             sshagent([credentials]) {
-                sh "git push origin --all"
-                sh "git push origin master --tags"
+                uni.mvn "com.amashchenko.maven.plugin:gitflow-maven-plugin:1.11.0:release $relVer " +
+                        "-DargLine='-s devops/maven/maven-settings.xml'"
             }
         }
+
+        stage("Build Master Version") {
+
+            sh "git checkout master"
+            platform.login 'TEST'
+            uni.mvn "-Popenshift,image -Dfabric8.namespace=uni-stage"
+
+        }
+
 
     }
 }
