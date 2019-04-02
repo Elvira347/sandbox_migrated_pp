@@ -45,22 +45,22 @@ uni.mavenBuild {
         stage("Build Master Version") {
 
             sh "git checkout master"
-            def pom =  readMavenPom file: 'pom.xml'
+            def pom = readMavenPom file: 'pom.xml'
+
+            uni.addLabel "${pom.version}"
+
             platform.login 'TEST'
             uni.mvn "-Popenshift,image -Dfabric8.namespace=uni-stage"
+        }
 
-            if (pom.properties.uniplatform) {
-                build job: '/uni-deployments/update-application-version',
-                        parameters: [
-                                string(name: 'SELECTED_ENV', value: pom.properties.uniplatform),
-                                string(name: 'SELECTED_APP', value: pom.artifactId),
-                                string(name: 'SELECTED_VERSION', value: pom.version)
-                        ], wait: false
-
-            } else {
-                echo "No uniplatform specified."
-            }
-
+        stage("Auto-update environment") {
+            def pom = readMavenPom file: 'pom.xml'
+            build job: '/uni-deployments/update-application-version',
+                    parameters: [
+                            string(name: 'SELECTED_ENV', value: 'uni-pp'),
+                            string(name: 'SELECTED_APP', value: pom.artifactId),
+                            string(name: 'SELECTED_VERSION', value: pom.version)
+                    ], wait: false
         }
 
 
