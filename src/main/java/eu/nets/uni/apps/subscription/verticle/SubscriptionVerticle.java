@@ -28,6 +28,7 @@ public class SubscriptionVerticle extends AbstractVerticle {
         List<Subscriber> subscribers = new ArrayList<>();
 
         Subscriber subscriber = new Subscriber();
+        subscriber.setId("123456");
         subscriber.setSapCustomerId("123456");
         Agreement agreement = new Agreement();
         agreement.setId(UUID.randomUUID().toString());
