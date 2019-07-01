@@ -50,7 +50,7 @@ uni.mavenBuild {
             uni.addLabel "${pom.version}"
 
             platform.login 'TEST'
-            uni.mvn "-Popenshift,image -Dfabric8.namespace=uni-stage"
+            uni.mvn "-Popenshift-image -Duniconfig.environment=uni-stage"
         }
 
         stage("Auto-update environment") {

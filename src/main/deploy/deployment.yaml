@@ -1,0 +1,104 @@
+apiVersion: apps.openshift.io/v1
+kind: DeploymentConfig
+metadata:
+  name: ${uni.artifactId}
+  labels:
+    project: uni
+    app: ${uni.artifactId}
+    group: ${uni.groupId}
+    version: ${uni.version}
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  strategy:
+    rollingParams:
+      timeoutSeconds: 3600
+    type: Rolling
+  selector:
+    app: ${uni.artifactId}
+    group: ${uni.groupId}
+    version: ${uni.version}
+  template:
+    metadata:
+      labels:
+        app: ${uni.artifactId}
+        group: ${uni.groupId}
+        version: ${uni.version}
+        hazelcast-cluster: uni-cluster
+    spec:
+      containers:
+        - env:
+            - name: MY_POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: KUBERNETES_LABELS
+              value: cluster=uni-cluster
+            - name: KUBERNETES_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          envFrom:
+            - configMapRef:
+                name: uni-notification-jvm-properties
+            - secretRef:
+                name: uni-notification-internal-keystore-2019-properties
+          image: docker-registry.default.svc:5000/${uni.environment}/${uni.artifactId}:${uni.tag}
+          imagePullPolicy: Always
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8086
+              scheme: HTTP
+            initialDelaySeconds: 180
+          name: ${uni.artifactId}
+          ports:
+            - containerPort: 5701
+              name: hazelcast
+            - containerPort: 8081
+              name: vertx
+            - containerPort: 8086
+              name: health
+            - containerPort: 8080
+              name: http
+              protocol: TCP
+            - containerPort: 9779
+              name: prometheus
+              protocol: TCP
+            - containerPort: 8778
+              name: jolokia
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 8086
+              scheme: HTTP
+            initialDelaySeconds: 10
+          securityContext:
+            privileged: false
+          volumeMounts:
+            - mountPath: /etc/uni-notification-secrets/internal-keystore/2019
+              name: uni-notification-internal-keystore-2019-p12
+              readOnly: true
+            - mountPath: /deployments/config
+              name: config-properties
+              readOnly: true
+      volumes:
+        - name: uni-notification-internal-keystore-2019-p12
+          secret:
+            defaultMode: 420
+            secretName: uni-notification-internal-keystore-2019-p12
+        - configMap:
+            name: uni-notification-${uni.artifactId}-properties
+          name: config-properties
+  triggers:
+    - type: ConfigChange
+    - type: ImageChange
+      imageChangeParams:
+        automatic: true
+        from:
+          kind: ImageStreamTag
+          name: ${uni.artifactId}:${uni.tag}
+          namespace: ${uni.environment}
+        containerNames:
+          - ${uni.artifactId}

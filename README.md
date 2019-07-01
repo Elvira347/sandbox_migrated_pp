@@ -16,11 +16,26 @@ Releases are now done on Openshift.
 #### Deploy to openshift
 
 
-Deploy the image and the openshift configuration separately:
+Prerequisite: Login to openshift
 
 ```bash
-mvn -Popenshift,image -Dfabric8.namespace=<namespace>
-mvn -Popenshift,config [-Dspring.profiles.active=cloud,sandbox} -Dfabric8.namespace=<namespace>
+oc login https://paas-api-test.bbsas.no:8443
 ```
 
-NOTE, that the spring profiles are optional, default value is cloud.
+To deploy resources, use:
+
+```bash
+mvn -Popenshift-config 
+```
+
+To deploy a new image, use:
+```bash
+mvn -Popenshift-image 
+```
+
+Optionally specify another namespace than default with _uniconfig.environment_ parameter, e.g.
+
+````bash
+mvn -Duniconfig.environment=uni-qt -Popenshift-image
+````
+

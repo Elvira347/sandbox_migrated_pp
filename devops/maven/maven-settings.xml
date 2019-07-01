@@ -89,6 +89,12 @@
                     <layout>default</layout>
                 </pluginRepository>
 
+                <pluginRepository>
+                    <id>uni_releases</id>
+                    <name>UNI releases</name>
+                    <url>https://nexus.bbsas.no:9006/repository/uni_releases/</url>
+                    <layout>default</layout>
+                </pluginRepository>
             </pluginRepositories>
         </profile>
 
