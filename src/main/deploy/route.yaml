@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Route
+metadata:
+  name: ${uni.artifactId}
+  labels:
+    project: uni
+    app: ${uni.artifactId}
+    group: ${uni.groupId}
+    version: ${uni.version}
+spec:
+  port:
+    targetPort: http
+  tls:
+    insecureEdgeTerminationPolicy: Allow
+    termination: edge
+  to:
+    kind: Service
+    name: ${uni.artifactId}
+    weight: 100
+  wildcardPolicy: None
