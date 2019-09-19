@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration debug="true">
+
+    <appender name="Console"
+              class="ch.qos.logback.core.ConsoleAppender">
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <Pattern>
+                %black(%d{ISO8601}) %highlight(%-5level) [%blue(%t)] %yellow(%C{1.}): %msg%n%throwable
+            </Pattern>
+        </layout>
+    </appender>
+
+
+    <appender class="com.splunk.logging.HttpEventCollectorLogbackAppender" name="SPLUNK">
+        <url>https://vm-stsplunk-23.bbsas.no:8088</url>
+        <token>40320a1e-e712-4941-8ce7-47d0dcd4260b</token>
+        <index>freshcatch</index>
+        <sourcetype>audit-log</sourcetype>
+        <source>uni-ns-sub-sandbox</source>
+        <host>${HOSTNAME}</host>
+        <disableCertificateValidation>true</disableCertificateValidation>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>%msg</pattern>
+        </layout>
+    </appender>
+
+    <root>
+        <appender-ref ref="Console"/>
+        <!-- Enable splunk -->
+<!--         <appender-ref ref="SPLUNK"/>-->
+    </root>
+</configuration>
