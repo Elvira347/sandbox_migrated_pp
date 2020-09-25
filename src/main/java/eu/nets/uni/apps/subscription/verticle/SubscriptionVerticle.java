@@ -1,6 +1,5 @@
 package eu.nets.uni.apps.subscription.verticle;
 
-import com.google.common.collect.Sets;
 import eu.nets.uni.components.core.services.util.GenericJsonHelper;
 import eu.nets.uni.components.subscription.model.*;
 import io.vertx.rxjava.core.AbstractVerticle;
@@ -60,7 +59,9 @@ public class SubscriptionVerticle extends AbstractVerticle {
         subscription.setUniCriteria(Collections.emptySet());
         subscription.setBinRanges(Collections.singletonList(binRange));
 
-        return Sets.newHashSet(subscription);
+        HashSet subscriptionSet = new HashSet();
+        subscriptionSet.add(subscription);
+        return subscriptionSet;
     }
 
 }

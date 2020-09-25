@@ -27,10 +27,6 @@ public class SubscriptionConfiguration {
     @Autowired
     private HazelcastInstance hazelcastInstance;
 
-    @Bean
-    public GenericJsonHelper genericJsonHelper() {
-        return new GenericJsonHelper();
-    }
     @EventListener(ApplicationReadyEvent.class)
     public void applicationStarted() {
 
