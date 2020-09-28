@@ -16,7 +16,16 @@ uni.mavenBuild {
                         stage("Maven verify") {
                                 uni.mvn "verify"
                         }
+
+                        uni.branch("master") {
+                                stage("Build on Openshift") {
+                                        platform.login 'TEST'
+                                        uni.mvn "-Popenshift-image -Duniconfig.environment=uni-stage"
+                                }
+                        }
+
                 }
+
 
         }
 }
