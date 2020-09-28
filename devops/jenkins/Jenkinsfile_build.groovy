@@ -2,8 +2,8 @@
 
 uni.mavenBuild {
 
-        office.notifyTeamsOnFailure {
-
+        office.notifyTeamsOnFailure
+        {
                 def project = uni.checkout()
                 uni.addLabel "${project.version}"
 
@@ -17,15 +17,14 @@ uni.mavenBuild {
                                 uni.mvn "verify"
                         }
 
-                        uni.branch("master") {
-                                stage("Build on Openshift") {
-                                        platform.login 'TEST'
-                                        uni.mvn "-Popenshift-image -Duniconfig.environment=uni-stage"
-                                }
-                        }
-
                 }
 
+                uni.branch("master") {
+                        stage("Build on Openshift") {
+                                platform.login 'TEST'
+                                uni.mvn "-Popenshift-image -Duniconfig.environment=uni-stage"
+                        }
+                }
 
         }
 }
