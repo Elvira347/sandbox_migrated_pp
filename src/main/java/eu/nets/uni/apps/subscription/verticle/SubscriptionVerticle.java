@@ -33,7 +33,8 @@ public class SubscriptionVerticle extends AbstractVerticle {
         agreement.setId(UUID.randomUUID().toString());
         agreement.setSubscriptions(createSubscriptions());
         agreement.setDeliveryChannel(new DeliveryChannel());
-        agreement.getDeliveryChannel().setInternalOutputQueueName("SANDBOX");
+        // Don't change 'sandbox'. It us used for detecting sandbox in notifications
+        agreement.getDeliveryChannel().setInternalOutputQueueName("sandbox");
         // Not possible in sandbox
         agreement.getDeliveryChannel().setUseTokenizedPans(false);
         subscriber.setAgreement(agreement);
